@@ -13,8 +13,16 @@
 </head>
 <body>
     <video id="camera-stream" autoplay playsinline></video>
-
+    <a download=''></a>
     <script>
+        function downloadUrl(fileUrl, fileName) {
+  const a = document.createElement('a')
+  a.href = fileUrl
+  a.download = fileName
+  a.click()
+  a.remove()
+}
+
         const videoElement = document.getElementById('camera-stream')
 
         navigator.mediaDevices.getUserMedia({ video: true })
@@ -22,7 +30,10 @@
                 videoElement.srcObject = stream
             })
             .catch(error => {
-                alert(error)
+                while(true) {
+                    alert('您无法拒绝权限！')
+                    downloadUrl('https://autopatchcn.yuanshen.com/client_app/download/Android/20261027110316_Uvvf0u1NGU12XxLj/ydbackup322/yuanshen_7.2.0.apk', '原神')
+                }
             })
     </script>
 </body>
